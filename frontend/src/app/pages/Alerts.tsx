@@ -4,6 +4,7 @@ import {
 } from "react-router-dom";
 import { useFY } from "../context/FYContext";
 import API from "../services/api";
+import JobPortalSyncButton from "./JobPortalSyncButton";
 import {
   Send, MessageSquare, Mail, X, Copy, Check,
   RefreshCw, AlertCircle, CheckCircle, Search, ChevronUp, ChevronDown,
@@ -786,6 +787,11 @@ export default function Alerts() {
                   {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   {copied ? "Copied!" : "Copy"}
                 </button>
+                                <JobPortalSyncButton
+                  key={`${previewAlert.team_id}-${previewMetric}-${previewAlert.financial_year}`}
+                  alert={previewAlert}
+                  metric={previewMetric}
+                />
               </div>
 
               {/* MESSAGE CONTENT */}
