@@ -327,3 +327,40 @@ def send_alert(
             "status": "error",
             "message": str(e)
         }
+    # =====================================================
+# JOB PORTAL PENDING REQUEST EMAIL
+# =====================================================
+
+from pydantic import BaseModel
+
+
+class JobPortalRequest(BaseModel):
+    franchisee: str
+    usage_type: str
+    amount: float
+    bill_no: str
+    financial_year: str
+
+
+@router.post("/job-portal-request")
+def job_portal_request(data: JobPortalRequest):
+    try:
+        from app.services.email_service import send_email
+
+        success = send_email(
+            recipient="rushali.rajgor@talentcorner.in",
+            subject=f"Job Portal Pending Request - {data.franchisee}",
+            body=(
+                "Dear Rushali,\n\n"
+                "A job portal request is pending.\n\n"
+                f"Franchisee: {data.franchisee}\n"
+                f"Type: {data.usage_type} Extra Usage\n"
+                f"Amount: Rs {data.amount:,.2f} + GST\n"
+                f"Bill No: {data.bill_no}\n"
+                f"Financial Year: {data.financial_year}\n\n"
+                "Please check the Job Portal."
+            ),
+        )
+        return {"status": "success" if success else "error"}
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
